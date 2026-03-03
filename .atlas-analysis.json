@@ -1,0 +1,87 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "Node Blueprint",
+  "projectDescription": "A CLI tool to scaffold production-ready Node.js applications with your preferred framework, database, and ORM in one command.",
+  "theme": "aspen",
+  "primaryColor": "#10b981",
+  "lightColor": "#34d399",
+  "darkColor": "#059669",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "CLI Reference",
+            "pages": [
+              "cli/commands",
+              "cli/options",
+              "cli/interactive-mode"
+            ]
+          },
+          {
+            "group": "Customization",
+            "pages": [
+              "customization/frameworks",
+              "customization/databases",
+              "customization/orms",
+              "customization/authentication",
+              "customization/features"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/project-structure",
+              "guides/development-workflow",
+              "guides/best-practices"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Contributing",
+        "groups": [
+          {
+            "group": "Development",
+            "pages": [
+              "contributing/overview",
+              "contributing/local-setup",
+              "contributing/monorepo-structure",
+              "contributing/adding-templates"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Interactive CLI prompts for project configuration",
+    "Support for Express and Fastify frameworks",
+    "Multiple database options (MySQL, PostgreSQL, MongoDB)",
+    "ORM integration (Drizzle, Prisma, Mongoose)",
+    "Built-in authentication support (JWT)",
+    "TypeScript-first approach with ESM support",
+    "Optional features (Docker, ESLint, Prettier, Jest, GitHub Actions)",
+    "Automatic dependency installation and git initialization"
+  ],
+  "publicApiSurface": [
+    "create-node-blueprint (main command)",
+    "--name/-n (project name)",
+    "--framework/-f (express|fastify)",
+    "--database/-d (mysql|postgres|mongodb)",
+    "--orm/-o (drizzle|prisma|mongoose)",
+    "--auth/-a (jwt-auth|none)",
+    "--features (typescript|eslint|prettier|jest|docker|githubActions)",
+    "--git (initialize git repository)",
+    "--install (install dependencies)"
+  ]
+}
