@@ -1,0 +1,190 @@
+---
+title: CLI Commands
+description: Complete reference for all create-node-blueprint CLI commands
+---
+
+## Overview
+
+The `create-node-blueprint` CLI tool provides a streamlined way to scaffold Node.js projects with your preferred framework, database, and ORM configuration.
+
+## Basic Usage
+
+```bash
+npx create-node-blueprint [options]
+```
+
+When run without options, the CLI enters [interactive mode](/cli/interactive-mode) where you'll be prompted for all configuration choices.
+
+## Command Structure
+
+```bash
+create-node-blueprint --name <project-name> --framework <framework> --database <database> --orm <orm> [options]
+```
+
+### Required Arguments
+
+When using non-interactive mode, the following arguments are required:
+
+<ParamField path="name" type="string" required>
+  Project name for your new Node.js application. Must contain only lowercase letters, numbers, and hyphens.
+  
+  **Alias:** `-n`
+  
+  ```bash
+  create-node-blueprint --name my-api
+  ```
+</ParamField>
+
+<ParamField path="framework" type="string" required>
+  Node.js framework to use for your project.
+  
+  **Alias:** `-f`
+  
+  **Valid values:** `express`, `fastify`
+  
+  ```bash
+  create-node-blueprint --framework express
+  ```
+</ParamField>
+
+<ParamField path="database" type="string" required>
+  Database type for your application.
+  
+  **Alias:** `-d`
+  
+  **Valid values:** `mysql`, `postgres`, `mongodb`
+  
+  ```bash
+  create-node-blueprint --database postgres
+  ```
+</ParamField>
+
+<ParamField path="orm" type="string" required>
+  ORM/ODM to use with your database.
+  
+  **Alias:** `-o`
+  
+  **Valid values:** `prisma`, `drizzle`, `mongoose`
+  
+  <Note>
+  When using MongoDB, only `mongoose` is available as the ORM option.
+  </Note>
+  
+  ```bash
+  create-node-blueprint --orm prisma
+  ```
+</ParamField>
+
+### Optional Arguments
+
+<ParamField path="auth" type="string" default="none">
+  Authentication method to include in your project.
+  
+  **Alias:** `-a`
+  
+  **Valid values:** `jwt-auth`, `none`
+  
+  **Default:** `none`
+  
+  ```bash
+  create-node-blueprint --auth jwt-auth
+  ```
+</ParamField>
+
+<ParamField path="features" type="array" default="[]">
+  Additional features to include in your project. Can be specified multiple times.
+  
+  **Valid values:** `docker`
+  
+  **Default:** `[]` (empty array)
+  
+  ```bash
+  create-node-blueprint --features docker
+  ```
+</ParamField>
+
+<ParamField path="git" type="boolean" default="true">
+  Initialize a git repository in the project directory.
+  
+  **Default:** `true`
+  
+  Use `--no-git` to skip git initialization:
+  
+  ```bash
+  create-node-blueprint --no-git
+  ```
+</ParamField>
+
+<ParamField path="install" type="boolean" default="true">
+  Install npm packages after project creation.
+  
+  **Default:** `true`
+  
+  Use `--no-install` to skip dependency installation:
+  
+  ```bash
+  create-node-blueprint --no-install
+  ```
+</ParamField>
+
+## Complete Examples
+
+### Basic Project with Express and PostgreSQL
+
+```bash
+create-node-blueprint \
+  --name my-api \
+  --framework express \
+  --database postgres \
+  --orm prisma
+```
+
+### Full-Featured Project with Authentication
+
+```bash
+create-node-blueprint \
+  --name advanced-api \
+  --framework express \
+  --database postgres \
+  --orm drizzle \
+  --auth jwt-auth \
+  --features docker
+```
+
+### Quick Setup Without Git or Installation
+
+```bash
+create-node-blueprint \
+  --name quick-project \
+  --framework express \
+  --database mongodb \
+  --orm mongoose \
+  --no-git \
+  --no-install
+```
+
+### Using Short Aliases
+
+```bash
+create-node-blueprint \
+  -n my-project \
+  -f express \
+  -d mysql \
+  -o prisma \
+  -a jwt-auth
+```
+
+## Interactive Mode
+
+If you omit any required arguments or run the command without options, the CLI will enter interactive mode:
+
+```bash
+npx create-node-blueprint
+```
+
+See the [Interactive Mode](/cli/interactive-mode) documentation for details on the interactive prompts.
+
+## Exit Codes
+
+- `0` - Success
+- `1` - Error during project creation or prompt cancellation

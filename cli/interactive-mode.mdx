@@ -1,0 +1,338 @@
+---
+title: Interactive Mode
+description: Guide to using the interactive prompt-based CLI workflow
+---
+
+## Overview
+
+Interactive mode provides a user-friendly, step-by-step wizard for creating your Node.js project. Instead of remembering command-line flags, you'll be guided through a series of prompts.
+
+## Entering Interactive Mode
+
+Interactive mode is triggered when:
+
+1. You run the CLI without any arguments:
+   ```bash
+   npx create-node-blueprint
+   ```
+
+2. You omit any required arguments:
+   ```bash
+   # Missing --orm and --database
+   create-node-blueprint --name my-app --framework express
+   ```
+
+## Interactive Prompts Flow
+
+The CLI will guide you through the following prompts in order:
+
+### 1. Project Name
+
+```bash
+? What would you like to name your project?
+  node-blueprint-starter
+```
+
+<ParamField path="Project Name" type="text input">
+  **Default:** `node-blueprint-starter`
+  
+  **Validation:** Must contain only lowercase letters, numbers, and hyphens
+  
+  **Error example:** "Project name can only contain lowercase letters, numbers, and hyphens"
+</ParamField>
+
+Type your project name and press Enter. Invalid names will show an error message and prompt you again.
+
+### 2. Framework Selection
+
+```bash
+? Which Node.js framework would you like to use?
+  ❯ Express
+```
+
+<ParamField path="Framework" type="select">
+  **Options:**
+  - Express
+  
+  **Default:** Express
+</ParamField>
+
+Use arrow keys to select (currently only Express is available) and press Enter.
+
+### 3. Database Selection
+
+```bash
+? Which database would you like to use?
+  ❯ PostgreSQL
+    MySQL
+    MongoDB
+```
+
+<ParamField path="Database" type="select">
+  **Options:**
+  - PostgreSQL
+  - MySQL  
+  - MongoDB
+  
+  **Default:** PostgreSQL
+</ParamField>
+
+Use arrow keys to navigate and press Enter to select.
+
+### 4. ORM/ODM Selection
+
+```bash
+? Which ORM/ODM would you like to use?
+  ❯ Drizzle
+    Prisma
+```
+
+<ParamField path="ORM" type="select">
+  **Options (for MySQL/PostgreSQL):**
+  - Drizzle (default)
+  - Prisma
+  
+  **Options (for MongoDB):**
+  - Mongoose (only option)
+</ParamField>
+
+<Note>
+The ORM options change based on your database selection. MongoDB automatically shows only Mongoose.
+</Note>
+
+### 5. Authentication
+
+```bash
+? Would you like to include one of the following authentication?
+  ❯ Basic JWT authentication
+    None
+```
+
+<ParamField path="Authentication" type="select">
+  **Options:**
+  - Basic JWT authentication
+  - None
+</ParamField>
+
+Select whether to include JWT authentication endpoints in your project.
+
+### 6. Additional Features
+
+```bash
+? What additional features would you like to include? (Optional - press space to select, enter to continue)
+  ◯ Include Docker setup
+```
+
+<ParamField path="Features" type="multiselect">
+  **Options:**
+  - Include Docker setup
+  
+  **Default:** None selected
+  
+  **Controls:**
+  - Space: Toggle selection
+  - Enter: Continue with selected features
+</ParamField>
+
+This is a multi-select prompt. Use Space to toggle selections and Enter when done.
+
+### 7. Git Initialization
+
+```bash
+? Would you like to initialize a git repository?
+  ❯ Yes, please do
+    No, I'll do it myself
+```
+
+<ParamField path="Git" type="select">
+  **Options:**
+  - Yes, please do
+  - No, I'll do it myself
+</ParamField>
+
+### 8. Dependency Installation
+
+```bash
+? Would you like to install dependencies now? (Recommended)
+  ❯ Yes, install dependencies
+    No, I'll install them later
+```
+
+<ParamField path="Install Dependencies" type="select">
+  **Options:**
+  - Yes, install dependencies (recommended)
+  - No, I'll install them later
+  
+  **Default:** Yes
+</ParamField>
+
+## Interactive Mode Example Session
+
+Here's a complete example of an interactive session:
+
+```bash
+$ npx create-node-blueprint
+
+? What would you like to name your project?
+  my-awesome-api
+
+? Which Node.js framework would you like to use?
+  ❯ Express
+
+? Which database would you like to use?
+  ❯ PostgreSQL
+    MySQL
+    MongoDB
+
+? Which ORM/ODM would you like to use?
+    Drizzle
+  ❯ Prisma
+
+? Would you like to include one of the following authentication?
+  ❯ Basic JWT authentication
+    None
+
+? What additional features would you like to include?
+  ◉ Include Docker setup
+
+? Would you like to initialize a git repository?
+  ❯ Yes, please do
+    No, I'll do it myself
+
+? Would you like to install dependencies now?
+  ❯ Yes, install dependencies
+    No, I'll install them later
+
+✓ Creating project...
+✓ Installing dependencies...
+✓ Initializing git repository...
+
+Project created successfully!
+```
+
+## Navigation Controls
+
+<CardGroup cols={2}>
+  <Card title="Arrow Keys" icon="arrows-up-down">
+    Navigate between options in select prompts
+  </Card>
+  <Card title="Space" icon="space">
+    Toggle selections in multi-select prompts
+  </Card>
+  <Card title="Enter" icon="arrow-turn-down-left">
+    Confirm selection and proceed to next prompt
+  </Card>
+  <Card title="Ctrl+C" icon="xmark">
+    Cancel and exit the CLI
+  </Card>
+</CardGroup>
+
+## Cancelling Interactive Mode
+
+Press `Ctrl+C` at any time to cancel the interactive session:
+
+```bash
+? What would you like to name your project?
+^C
+Prompt cancelled. Goodbye!
+```
+
+The CLI will exit gracefully without creating any files.
+
+## Error Handling
+
+### Validation Errors
+
+If you enter invalid input, you'll see an error message and be prompted again:
+
+```bash
+? What would you like to name your project?
+  My-API
+✖ Project name can only contain lowercase letters, numbers, and hyphens
+
+? What would you like to name your project?
+  my-api
+✓
+```
+
+### Prompt Cancellation
+
+If you cancel the prompt (Ctrl+C), the CLI exits cleanly:
+
+```bash
+Prompt cancelled. Goodbye!
+```
+
+Exit code: `0`
+
+### General Errors
+
+If an unexpected error occurs during prompts:
+
+```bash
+An error occurred: [error message]
+```
+
+Exit code: `1`
+
+## Interactive vs Non-Interactive Mode
+
+### When to Use Interactive Mode
+
+<Check>**Good for:**</Check>
+- First-time users learning the CLI
+- Exploring available options
+- One-off project creation
+- When you don't remember all the option names
+
+### When to Use Non-Interactive Mode
+
+<Check>**Good for:**</Check>
+- Automation and scripts
+- CI/CD pipelines
+- Repeating the same configuration
+- When you know exactly what you want
+
+Example non-interactive equivalent:
+
+```bash
+create-node-blueprint \
+  --name my-awesome-api \
+  --framework express \
+  --database postgres \
+  --orm prisma \
+  --auth jwt-auth \
+  --features docker \
+  --git \
+  --install
+```
+
+## Tips for Interactive Mode
+
+<Tip>
+**Default values**: Most prompts have sensible defaults. Press Enter to accept the default value shown.
+</Tip>
+
+<Tip>
+**Multi-select prompts**: Read the prompt message carefully - it tells you to use Space to select and Enter to continue.
+</Tip>
+
+<Tip>
+**Database compatibility**: Pay attention to the ORM options after selecting a database. MongoDB only supports Mongoose.
+</Tip>
+
+<Tip>
+**Project name validation**: Use lowercase letters, numbers, and hyphens only. The validator runs in real-time as you type.
+</Tip>
+
+## Prompt Library
+
+The interactive mode is powered by [@clack/prompts](https://github.com/natemoo-re/clack), providing a polished and user-friendly CLI experience.
+
+## Accessibility
+
+The interactive prompts support:
+- Keyboard navigation
+- Screen reader compatibility (via @clack/prompts)
+- Clear visual feedback for selections
+- Helpful inline instructions

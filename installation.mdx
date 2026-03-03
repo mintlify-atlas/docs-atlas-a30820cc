@@ -1,0 +1,233 @@
+---
+title: Installation
+description: Install Node Blueprint CLI and set up your development environment
+---
+
+## Prerequisites
+
+Before using Node Blueprint CLI, ensure you have the following installed on your system:
+
+<AccordionGroup>
+  <Accordion title="Node.js (v18 or higher)" icon="node-js">
+    Node Blueprint requires Node.js version 18 or higher. Check your version:
+    
+    ```bash
+    node --version
+    ```
+    
+    If you need to install or update Node.js, download it from [nodejs.org](https://nodejs.org/) or use a version manager like [nvm](https://github.com/nvm-sh/nvm).
+  </Accordion>
+  
+  <Accordion title="Package manager" icon="box">
+    You'll need one of the following package managers:
+    
+    - **npm** (comes with Node.js)
+    - **yarn** (install with `npm install -g yarn`)
+    - **pnpm** (install with `npm install -g pnpm`)
+    
+    Node Blueprint automatically detects which package manager you use and adjusts commands accordingly.
+  </Accordion>
+  
+  <Accordion title="Git (optional)" icon="git-alt">
+    Git is recommended for version control. Node Blueprint can automatically initialize a git repository for your project.
+    
+    ```bash
+    git --version
+    ```
+    
+    Download Git from [git-scm.com](https://git-scm.com/) if needed.
+  </Accordion>
+  
+  <Accordion title="Database (optional)" icon="database">
+    You can install your database later, but having it ready helps you test the generated project immediately:
+    
+    - **PostgreSQL**: Download from [postgresql.org](https://www.postgresql.org/download/)
+    - **MySQL**: Download from [mysql.com](https://dev.mysql.com/downloads/)
+    - **MongoDB**: Download from [mongodb.com](https://www.mongodb.com/try/download/community)
+    
+    Alternatively, use Docker to run databases in containers (Node Blueprint can generate docker-compose files for you).
+  </Accordion>
+</AccordionGroup>
+
+## Installation methods
+
+Node Blueprint CLI doesn't require global installation. Use your preferred package manager's `create` command to run it directly:
+
+<CodeGroup>
+
+```bash npm
+npm create node-blueprint
+```
+
+```bash yarn
+yarn create node-blueprint
+```
+
+```bash pnpm
+pnpm create node-blueprint
+```
+
+</CodeGroup>
+
+<Info>
+  The `create` command automatically downloads and executes the latest version of Node Blueprint CLI, so you always get the newest features without manual updates.
+</Info>
+
+## Verify installation
+
+To verify Node Blueprint CLI works correctly, run the command and check that the interactive prompts appear:
+
+```bash
+npm create node-blueprint
+```
+
+You should see output similar to:
+
+```
+Creating project...
+
+┌  Creating "my-api"
+│
+◆  What is the name of your project?
+│  _
+```
+
+Press `Ctrl+C` to exit if you're just testing.
+
+<Tip>
+  If you encounter permission errors, avoid using `sudo`. Instead, configure npm to install global packages in your home directory by following [this guide](https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally).
+</Tip>
+
+## CLI options
+
+While Node Blueprint works great in interactive mode, you can also pass options directly via command-line flags:
+
+### Available flags
+
+<ParamField path="--name" type="string" required>
+  Project name (also creates a directory with this name)
+  
+  ```bash
+  npm create node-blueprint --name my-api
+  ```
+</ParamField>
+
+<ParamField path="--framework" type="string" required>
+  Framework to use: `express` or `fastify`
+  
+  ```bash
+  npm create node-blueprint --framework express
+  ```
+</ParamField>
+
+<ParamField path="--database" type="string" required>
+  Database type: `postgres`, `mysql`, or `mongodb`
+  
+  ```bash
+  npm create node-blueprint --database postgres
+  ```
+</ParamField>
+
+<ParamField path="--orm" type="string" required>
+  ORM to use: `drizzle`, `prisma`, or `mongoose`
+  
+  ```bash
+  npm create node-blueprint --orm drizzle
+  ```
+  
+  <Note>
+    MongoDB projects automatically use Mongoose. For PostgreSQL and MySQL, you can choose between Drizzle and Prisma.
+  </Note>
+</ParamField>
+
+<ParamField path="--auth" type="string" default="none">
+  Authentication method: `jwt-auth` or `none`
+  
+  ```bash
+  npm create node-blueprint --auth jwt-auth
+  ```
+</ParamField>
+
+<ParamField path="--features" type="array" default="[]">
+  Additional features to include: `docker`
+  
+  ```bash
+  npm create node-blueprint --features docker
+  ```
+</ParamField>
+
+<ParamField path="--git" type="boolean" default="true">
+  Initialize git repository (use `--no-git` to skip)
+  
+  ```bash
+  npm create node-blueprint --no-git
+  ```
+</ParamField>
+
+<ParamField path="--install" type="boolean" default="true">
+  Install dependencies (use `--no-install` to skip)
+  
+  ```bash
+  npm create node-blueprint --no-install
+  ```
+</ParamField>
+
+### Non-interactive example
+
+Create a complete project without any prompts:
+
+```bash
+npm create node-blueprint \
+  --name my-api \
+  --framework express \
+  --database postgres \
+  --orm drizzle \
+  --auth jwt-auth \
+  --features docker
+```
+
+<Warning>
+  When using command-line flags, all required options (`--name`, `--framework`, `--database`, `--orm`) must be provided, or the CLI will show an error.
+</Warning>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Command not found" icon="circle-exclamation">
+    If you see `command not found: create-node-blueprint`, ensure:
+    
+    1. You're using the correct syntax: `npm create node-blueprint` (not `npm install`)
+    2. Your npm version is up to date: `npm install -g npm@latest`
+    3. Your internet connection is active (the package downloads on demand)
+  </Accordion>
+  
+  <Accordion title="Permission denied errors" icon="lock">
+    Avoid using `sudo` with npm. Instead:
+    
+    1. Configure npm to use a directory in your home folder
+    2. Follow [npm's official guide](https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally)
+    3. Or use a Node version manager like [nvm](https://github.com/nvm-sh/nvm)
+  </Accordion>
+  
+  <Accordion title="Package manager detection issues" icon="box-open">
+    Node Blueprint auto-detects your package manager from the environment. If it selects the wrong one:
+    
+    1. The CLI uses whichever `create` command you ran (`npm`, `yarn`, or `pnpm`)
+    2. You can manually edit `package.json` scripts after generation
+    3. Delete `node_modules` and run your preferred package manager's install command
+  </Accordion>
+  
+  <Accordion title="TypeScript or ESM errors" icon="code">
+    If you encounter module resolution errors:
+    
+    1. Ensure your Node.js version is 18 or higher
+    2. Check that `package.json` includes `"type": "module"`
+    3. Verify `tsconfig.json` has `"module": "ESNext"` and `"moduleResolution": "node"`
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+<Card title="Quickstart guide" icon="rocket" href="/quickstart">
+  Now that Node Blueprint CLI is installed, create your first project and learn the generated project structure.
+</Card>

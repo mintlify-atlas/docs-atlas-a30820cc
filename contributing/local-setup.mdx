@@ -1,0 +1,202 @@
+---
+title: Local Development Setup
+description: Set up Node Blueprint CLI for local development and testing
+---
+
+This guide will walk you through setting up Node Blueprint CLI for local development.
+
+## Prerequisites
+
+Before you begin, ensure you have:
+
+- **Node.js** (v18 or higher recommended)
+- **npm** or **yarn** package manager
+- **Git** for version control
+
+## Setup Steps
+
+<Steps>
+  <Step title="Clone the repository">
+    Clone the Node Blueprint repository to your local machine:
+    ```bash
+    git clone https://github.com/yogendrarana/node-blueprint.git
+    cd node-blueprint
+    ```
+  </Step>
+
+  <Step title="Install dependencies">
+    Install all dependencies for the monorepo:
+    ```bash
+    npm install
+    # or
+    yarn install
+    ```
+    
+    This will install dependencies for all workspace packages (CLI and docs site).
+  </Step>
+
+  <Step title="Build all packages">
+    Build all packages in the monorepo:
+    ```bash
+    npm run build
+    # or
+    yarn build
+    ```
+    
+    This runs:
+    - `build:cli` - Compiles the CLI TypeScript code and copies templates
+    - `build:web` - Builds the documentation site
+    
+    For incremental development, you can watch the CLI for changes:
+    ```bash
+    yarn build:cli --watch
+    ```
+  </Step>
+
+  <Step title="Link the CLI globally">
+    To test the CLI as if it were installed globally, create a symlink:
+    ```bash
+    cd apps/create-node-blueprint
+    npm link
+    ```
+    
+    This creates a global symlink, allowing you to run the CLI from anywhere:
+    ```bash
+    create-node-blueprint --version
+    ```
+    
+    You should see your local development version number.
+  </Step>
+
+  <Step title="Verify installation">
+    Test that everything is working:
+    ```bash
+    # Run the CLI in interactive mode
+    create-node-blueprint
+    
+    # Or create a test project
+    create-node-blueprint --name test-app --framework express --database postgres --orm drizzle
+    ```
+  </Step>
+</Steps>
+
+## Development Workflow
+
+### Running the CLI in Development
+
+You have several options for testing during development:
+
+#### Option 1: Using tsx (Recommended)
+The fastest way to test changes without rebuilding:
+```bash
+cd apps/create-node-blueprint
+yarn dev
+```
+
+This runs the CLI using `tsx` which executes TypeScript directly.
+
+#### Option 2: Build and Link
+Rebuild and test the compiled version:
+```bash
+# From the root
+yarn build:cli
+
+# Then run the linked CLI
+create-node-blueprint
+```
+
+#### Option 3: Watch Mode
+Automatically rebuild on changes:
+```bash
+yarn build:cli --watch
+```
+
+### Running the Docs Site
+
+To work on the documentation site locally:
+```bash
+# From the root
+yarn dev:web
+
+# Or from the web directory
+cd apps/web
+yarn dev
+```
+
+The docs site will be available at `http://localhost:5173` (or another port if 5173 is in use).
+
+## Available Scripts
+
+From the root of the monorepo:
+
+| Script | Description |
+|--------|-------------|
+| `yarn dev:web` | Start the docs site in development mode |
+| `yarn dev:cli` | Run the CLI in development mode with tsx |
+| `yarn build:web` | Build the docs site for production |
+| `yarn build:cli` | Build the CLI package |
+| `yarn build` | Build all packages |
+
+## Testing Your Changes
+
+<Warning>
+  Always test template generation with multiple combinations before submitting a PR!
+</Warning>
+
+Test different combinations of:
+- **Frameworks**: Express, Fastify
+- **Databases**: MySQL, PostgreSQL, MongoDB
+- **ORMs**: Drizzle, Prisma, Mongoose
+
+Example test commands:
+```bash
+# Test Express + PostgreSQL + Drizzle
+create-node-blueprint --name test1 --framework express --database postgres --orm drizzle
+
+# Test Fastify + MongoDB + Mongoose
+create-node-blueprint --name test2 --framework fastify --database mongodb --orm mongoose
+
+# Test interactive mode
+create-node-blueprint
+```
+
+## Unlinking the CLI
+
+When you're done with development, you can unlink the CLI:
+```bash
+cd apps/create-node-blueprint
+npm unlink -g create-node-blueprint
+```
+
+## Troubleshooting
+
+### Permission Errors
+If you get permission errors when linking:
+```bash
+sudo npm link
+```
+
+### CLI Not Found After Linking
+Make sure your npm global bin directory is in your PATH:
+```bash
+npm config get prefix
+```
+
+Add the bin directory to your PATH if needed.
+
+### Changes Not Reflecting
+If your changes aren't showing up:
+1. Make sure you rebuilt the CLI: `yarn build:cli`
+2. Check you're running the linked version: `which create-node-blueprint`
+3. Try unlinking and relinking
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Monorepo Structure" icon="folder-tree" href="/contributing/monorepo-structure">
+    Understand how the codebase is organized
+  </Card>
+  <Card title="Adding Templates" icon="plus" href="/contributing/adding-templates">
+    Learn how to add new framework, database, or ORM templates
+  </Card>
+</CardGroup>

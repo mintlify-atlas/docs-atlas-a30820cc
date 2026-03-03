@@ -1,0 +1,382 @@
+---
+title: Development Workflow
+description: Learn the typical development workflow when working with Node Blueprint projects
+---
+
+## Overview
+
+This guide walks you through the typical development workflow for a Node Blueprint project, from initial setup to deployment.
+
+## Initial Setup
+
+### 1. Create Your Project
+
+First, create a new project using the CLI:
+
+```bash
+npx create-node-blueprint my-app
+```
+
+Follow the interactive prompts to select your preferred options.
+
+### 2. Install Dependencies
+
+Navigate to your project and install dependencies:
+
+```bash
+cd my-app
+npm install
+```
+
+### 3. Configure Environment Variables
+
+Copy the example environment file and configure your settings:
+
+```bash
+cp .env.example .env
+```
+
+Update the `.env` file with your database credentials and other configuration:
+
+```bash
+PORT=8000
+NODE_ENV=development
+DATABASE_URL=postgresql://user:password@localhost:5432/mydb
+JWT_SECRET=your-secret-key-here
+```
+
+<Note>
+Generate a secure JWT secret using: `openssl rand -base64 32`
+</Note>
+
+## Database Setup
+
+The workflow differs slightly based on your chosen ORM.
+
+### With Drizzle
+
+```bash
+# Generate migrations from schema
+npm run db:generate
+
+# Apply migrations to database
+npm run db:migrate
+
+# (Optional) Seed the database
+npm run db:seed
+```
+
+### With Prisma
+
+```bash
+# Generate Prisma client and apply migrations
+npx prisma migrate dev --name init
+
+# (Optional) Seed the database
+npm run db:seed
+```
+
+### With Mongoose
+
+```bash
+# No migrations needed - schemas sync automatically
+# (Optional) Seed the database
+npm run db:seed
+```
+
+<Tip>
+Always run migrations/seeds after pulling changes that modify database schemas.
+</Tip>
+
+## Development Server
+
+### Start Development Mode
+
+Start the development server with hot-reloading:
+
+```bash
+npm run dev
+```
+
+This starts the server using `tsx watch`, which automatically restarts when you make changes.
+
+### Verify Server is Running
+
+Test the health endpoint:
+
+```bash
+curl http://localhost:8000/api/health
+```
+
+Expected response:
+```json
+{
+  "status": "ok",
+  "timestamp": "2026-03-03T10:30:00.000Z"
+}
+```
+
+## Making Changes
+
+### Adding a New Route
+
+1. **Create a controller** in `src/controllers/`:
+
+```typescript
+// src/controllers/product-controller.ts
+import { Request, Response } from 'express';
+
+export const getProducts = async (req: Request, res: Response) => {
+  try {
+    // Your logic here
+    res.json({ products: [] });
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to fetch products' });
+  }
+};
+```
+
+2. **Create a route** in `src/routes/`:
+
+```typescript
+// src/routes/product-routes.ts
+import { Router } from 'express';
+import * as productController from '../controllers/product-controller.js';
+
+const router = Router();
+
+router.get('/products', productController.getProducts);
+
+export default router;
+```
+
+3. **Register the route** in `src/router.ts`:
+
+```typescript
+import productRoutes from './routes/product-routes.js';
+
+router.use('/api', productRoutes);
+```
+
+### Adding Database Models
+
+#### With Drizzle
+
+1. Create schema in `src/db/schema/product-schema.ts`
+2. Export from `src/db/schema.ts`
+3. Run `npm run db:generate` to create migration
+4. Run `npm run db:migrate` to apply changes
+
+#### With Prisma
+
+1. Update `prisma/schema.prisma`
+2. Run `npx prisma migrate dev --name add_products`
+
+#### With Mongoose
+
+1. Create model in `src/models/product-model.ts`
+2. Import and use in your controllers
+
+### Adding Middleware
+
+Create middleware in `src/middlewares/`:
+
+```typescript
+// src/middlewares/auth-middleware.ts
+import { Request, Response, NextFunction } from 'express';
+
+export const requireAuth = (req: Request, res: Response, next: NextFunction) => {
+  // Your authentication logic
+  next();
+};
+```
+
+Apply to routes:
+
+```typescript
+import { requireAuth } from '../middlewares/auth-middleware.js';
+
+router.get('/products', requireAuth, productController.getProducts);
+```
+
+## Testing Your Code
+
+### Manual Testing
+
+Use tools like curl, Postman, or Thunder Client:
+
+```bash
+# Test GET request
+curl http://localhost:8000/api/products
+
+# Test POST request
+curl -X POST http://localhost:8000/api/products \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Product 1", "price": 99.99}'
+```
+
+### Running Tests
+
+If you've added tests:
+
+```bash
+npm test
+```
+
+<Tip>
+Consider adding integration tests for your API endpoints using tools like Jest, Vitest, or Supertest.
+</Tip>
+
+## Building for Production
+
+### Build the Project
+
+Compile TypeScript to JavaScript:
+
+```bash
+npm run build
+```
+
+This creates a `dist/` directory with compiled code.
+
+### Test Production Build
+
+Run the production build locally:
+
+```bash
+NODE_ENV=production npm start
+```
+
+## Docker Workflow
+
+If you enabled Docker support:
+
+### Development with Docker
+
+```bash
+# Start all services (app + database)
+docker-compose up -d
+
+# View logs
+docker-compose logs -f
+
+# Stop services
+docker-compose down
+```
+
+### Build Production Image
+
+```bash
+docker build -t my-app:latest .
+```
+
+### Run Production Container
+
+```bash
+docker run -p 8000:8000 --env-file .env my-app:latest
+```
+
+<Note>
+The generated Dockerfile uses multi-stage builds for optimized image size.
+</Note>
+
+## Common Tasks
+
+### Updating Dependencies
+
+```bash
+# Check for updates
+npm outdated
+
+# Update packages
+npm update
+
+# Update to latest versions
+npx npm-check-updates -u
+npm install
+```
+
+### Database Migrations
+
+```bash
+# Drizzle: Create new migration
+npm run db:generate
+
+# Prisma: Create new migration
+npx prisma migrate dev --name migration_name
+
+# Apply migrations in production
+npm run db:migrate
+```
+
+### Debugging
+
+Use Node.js debugging:
+
+```bash
+node --inspect dist/server.js
+```
+
+Or add debug configuration to VS Code:
+
+```json
+{
+  "type": "node",
+  "request": "launch",
+  "name": "Debug App",
+  "program": "${workspaceFolder}/src/server.ts",
+  "runtimeArgs": ["--loader", "tsx"]
+}
+```
+
+## Git Workflow
+
+### Initial Commit
+
+```bash
+git init
+git add .
+git commit -m "Initial commit from Node Blueprint"
+```
+
+### Feature Branch Workflow
+
+```bash
+# Create feature branch
+git checkout -b feature/new-feature
+
+# Make changes and commit
+git add .
+git commit -m "Add new feature"
+
+# Merge to main
+git checkout main
+git merge feature/new-feature
+```
+
+## Deployment
+
+### Deploy to VPS/Cloud
+
+1. Build the project: `npm run build`
+2. Copy files to server
+3. Install production dependencies: `npm ci --production`
+4. Set environment variables
+5. Run migrations: `npm run db:migrate`
+6. Start with process manager: `pm2 start dist/server.js`
+
+### Deploy with Docker
+
+1. Build image: `docker build -t my-app .`
+2. Push to registry: `docker push registry/my-app`
+3. Deploy on server: `docker pull registry/my-app && docker run ...`
+
+<Tip>
+Consider using platforms like Railway, Render, or Fly.io for simplified deployment.
+</Tip>
+
+## Next Steps
+
+- Review [best practices](/guides/best-practices) for production-ready code
+- Explore the [API reference](/api-reference) for detailed documentation
+- Join the community for support and discussions

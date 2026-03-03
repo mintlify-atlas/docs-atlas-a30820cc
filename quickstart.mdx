@@ -1,80 +1,568 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quickstart
+description: Create your first Node Blueprint project and start building in minutes
 ---
 
-## Get started in three steps
+## Create your first project
 
-Get your documentation site running locally and make your first customization.
+This guide walks you through creating a complete Node.js API with Express, PostgreSQL, and Drizzle ORM, including JWT authentication.
 
-### Step 1: Set up your local environment
-
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
+<Steps>
+  <Step title="Run the CLI">
+    Open your terminal and run:
     
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
+    ```bash
+    npm create node-blueprint
+    ```
     
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 2: Deploy your changes
-
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
+    The CLI will start and display a welcome message.
+  </Step>
+  
+  <Step title="Enter project name">
+    When prompted, enter your project name:
     
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    ```
+    ◆  What is the name of your project?
+    │  my-blog-api
+    ```
+    
+    <Info>
+      The CLI creates a directory with this name in your current location. If the directory already exists, you'll be asked whether to overwrite it.
+    </Info>
+  </Step>
+  
+  <Step title="Select framework">
+    Choose your preferred Node.js framework:
+    
+    ```
+    ◆  Which Node.js framework would you like to use?
+    │  ● Express
+    ```
+    
+    Currently, Express is the primary option with Fastify support in development.
+  </Step>
+  
+  <Step title="Select database">
+    Choose your database:
+    
+    ```
+    ◆  Which database would you like to use?
+    │  ○ MongoDB
+    │  ○ MySQL  
+    │  ● PostgreSQL
+    ```
+    
+    Use arrow keys to navigate and press Enter to select.
+  </Step>
+  
+  <Step title="Select ORM">
+    Choose your ORM based on the database you selected:
+    
+    ```
+    ◆  Which ORM/ODM would you like to use?
+    │  ● Drizzle
+    │  ○ Prisma
+    ```
+    
+    <Note>
+      If you selected MongoDB, Mongoose is automatically selected as it's the recommended ODM for MongoDB.
+    </Note>
+  </Step>
+  
+  <Step title="Configure authentication">
+    Choose whether to include authentication:
+    
+    ```
+    ◆  Would you like to include one of the following authentication?
+    │  ● Basic JWT authentication
+    │  ○ None
+    ```
+    
+    JWT auth includes login, register, token refresh, and password hashing with bcrypt.
+  </Step>
+  
+  <Step title="Add optional features">
+    Select additional features (use Space to select, Enter to continue):
+    
+    ```
+    ◆  What additional features would you like to include?
+    │  ◻ Include Docker setup
+    ```
+    
+    Docker setup includes a `Dockerfile` and `docker-compose.yml` with your selected database pre-configured.
+  </Step>
+  
+  <Step title="Wait for generation">
+    The CLI creates your project structure, generates files, and installs dependencies:
+    
+    ```
+    ✔ Creating project files...
+    ✔ Package.json created
+    ✔ Installing dependencies...
+    ✔ Git initialized
+    ```
+    
+    This typically takes 30-60 seconds depending on your internet speed.
+  </Step>
+</Steps>
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+## What was generated?
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+After successful creation, you'll see a success message with next steps:
 
-### Step 3: Go live
+```
+┌  🎉 Project created successfully!
+│
+│  Next steps:
+│  1. cd my-blog-api
+│  2. npm run dev
+│
+│  Your app is available at:
+│  The server is available on port 8000
+│
+│  Database commands:
+│  - Generate migration: npm run db:generate
+│  - Apply migration: npm run db:migrate
+│
+│  Thank you for using node-blueprint. If you find it useful,
+│  please give it a star on GitHub!
+│  https://github.com/yogendrarana/node-blueprint
+└
+```
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+### Project structure
+
+Your generated project includes:
+
+```
+my-blog-api/
+├── src/
+│   ├── config/          # Configuration files (database, CORS, logger)
+│   ├── controllers/     # Request handlers
+│   ├── db/             # Database schema and migrations (Drizzle)
+│   │   ├── schema/
+│   │   │   ├── user-schema.ts
+│   │   │   └── token-schema.ts
+│   │   ├── index.ts
+│   │   ├── schema.ts
+│   │   └── seed.ts
+│   ├── enums/          # TypeScript enums
+│   ├── middlewares/    # Express middleware (CORS, error handling, helmet)
+│   ├── routes/         # Route definitions
+│   ├── services/       # Business logic
+│   ├── types/          # TypeScript type definitions
+│   ├── utils/          # Utility functions
+│   ├── validations/    # Request validation schemas
+│   ├── views/          # EJS templates
+│   ├── app.ts          # Express app configuration
+│   ├── router.ts       # Main router
+│   └── server.ts       # Server entry point
+├── .env                # Environment variables
+├── .gitignore
+├── drizzle.config.ts   # Drizzle ORM configuration
+├── package.json
+├── README.md
+└── tsconfig.json
+```
+
+<Tip>
+  If you selected Docker, you'll also see `Dockerfile`, `docker-compose.yml`, and `.dockerignore` files in the root directory.
+</Tip>
+
+## Configure your environment
+
+Before running the app, set up your environment variables:
+
+<Steps>
+  <Step title="Open the .env file">
+    ```bash
+    cd my-blog-api
+    ```
+    
+    The `.env` file is already created with sensible defaults.
+  </Step>
+  
+  <Step title="Update database connection">
+    Edit the database URL to match your setup:
+    
+    <CodeGroup>
+    
+    ```bash PostgreSQL
+    DATABASE_URL="postgresql://postgres:password@localhost:5432/mydb"
+    ```
+    
+    ```bash MySQL
+    DATABASE_URL="mysql://root:password@localhost:3306/mydb"
+    ```
+    
+    ```bash MongoDB
+    MONGO_URI="mongodb://localhost:27017/mydb"
+    ```
+    
+    </CodeGroup>
+  </Step>
+  
+  <Step title="Configure JWT secrets (if using auth)">
+    Update the JWT secrets (important for production):
+    
+    ```bash
+    JWT_ACCESS_SECRET="your-access-secret-here"
+    JWT_REFRESH_SECRET="your-refresh-secret-here"
+    ```
+    
+    <Warning>
+      Never commit real secrets to version control. The generated `.gitignore` already excludes `.env` files.
+    </Warning>
+  </Step>
+  
+  <Step title="Set the port (optional)">
+    The default port is 8000, but you can change it:
+    
+    ```bash
+    PORT=3000
+    ```
+  </Step>
+</Steps>
+
+## Set up the database
+
+Generated projects include database schema and migration tools:
+
+<Tabs>
+  <Tab title="Drizzle ORM">
+    <Steps>
+      <Step title="Ensure database exists">
+        Create your database if it doesn't exist:
+        
+        ```bash PostgreSQL
+        createdb mydb
+        ```
+        
+        Or connect to PostgreSQL and run:
+        
+        ```sql
+        CREATE DATABASE mydb;
+        ```
+      </Step>
+      
+      <Step title="Generate migration">
+        Generate the migration files from your schema:
+        
+        ```bash
+        npm run db:generate
+        ```
+        
+        This creates migration files in `src/db/migrations/` based on your schema definitions in `src/db/schema/`.
+      </Step>
+      
+      <Step title="Apply migration">
+        Run the migration to create tables:
+        
+        ```bash
+        npm run db:migrate
+        ```
+        
+        Your database now has the `users` and `tokens` tables (if you selected JWT auth).
+      </Step>
+      
+      <Step title="Seed data (optional)">
+        The project includes a seed file at `src/db/seed.ts`. Customize it and run:
+        
+        ```bash
+        npm run db:seed
+        ```
+      </Step>
+    </Steps>
+  </Tab>
+  
+  <Tab title="Prisma ORM">
+    <Steps>
+      <Step title="Ensure database exists">
+        Create your database if it doesn't exist (same as Drizzle instructions).
+      </Step>
+      
+      <Step title="Generate migration">
+        Generate and apply migrations:
+        
+        ```bash
+        npx prisma migrate dev
+        ```
+        
+        This creates the migration and applies it to your database.
+      </Step>
+      
+      <Step title="Generate Prisma Client">
+        Generate the Prisma Client (usually automatic, but run if needed):
+        
+        ```bash
+        npx prisma generate
+        ```
+      </Step>
+      
+      <Step title="Seed data (optional)">
+        Customize `prisma/seed.ts` and run:
+        
+        ```bash
+        npx prisma db seed
+        ```
+      </Step>
+    </Steps>
+  </Tab>
+  
+  <Tab title="Mongoose ODM">
+    <Steps>
+      <Step title="Start MongoDB">
+        Ensure MongoDB is running:
+        
+        ```bash
+        mongod
+        ```
+        
+        Or use Docker:
+        
+        ```bash
+        docker run -d -p 27017:27017 --name mongodb mongo:7
+        ```
+      </Step>
+      
+      <Step title="Seed data (optional)">
+        MongoDB creates collections automatically. To seed data, customize `src/models/seed.ts` and run it:
+        
+        ```bash
+        npx tsx src/models/seed.ts
+        ```
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Run your application
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+You should see:
+
+```
+[INFO] Server is running on port 8000
+[INFO] Database connected successfully
+```
+
+<Info>
+  The dev server uses `tsx` for hot-reloading. Changes to your TypeScript files automatically restart the server.
+</Info>
+
+## Test the API
+
+Your application includes several pre-built endpoints:
+
+### Health check
+
+Verify the server is running:
+
+```bash
+curl http://localhost:8000/api/health
+```
+
+Response:
+
+```json
+{
+  "status": "ok",
+  "timestamp": "2026-03-03T12:34:56.789Z"
+}
+```
+
+### Authentication endpoints (if JWT auth enabled)
+
+<Tabs>
+  <Tab title="Register">
+    Create a new user:
+    
+    ```bash
+    curl -X POST http://localhost:8000/api/auth/register \
+      -H "Content-Type: application/json" \
+      -d '{
+        "name": "John Doe",
+        "email": "john@example.com",
+        "password": "SecurePassword123!"
+      }'
+    ```
+    
+    Response:
+    
+    ```json
+    {
+      "success": true,
+      "message": "User registered successfully",
+      "data": {
+        "user": {
+          "id": "1",
+          "name": "John Doe",
+          "email": "john@example.com"
+        },
+        "accessToken": "eyJhbGciOiJIUzI1NiIs...",
+        "refreshToken": "eyJhbGciOiJIUzI1NiIs..."
+      }
+    }
+    ```
+  </Tab>
+  
+  <Tab title="Login">
+    Authenticate an existing user:
+    
+    ```bash
+    curl -X POST http://localhost:8000/api/auth/login \
+      -H "Content-Type: application/json" \
+      -d '{
+        "email": "john@example.com",
+        "password": "SecurePassword123!"
+      }'
+    ```
+    
+    Response includes `accessToken` and `refreshToken`.
+  </Tab>
+  
+  <Tab title="Refresh token">
+    Get a new access token using your refresh token:
+    
+    ```bash
+    curl -X POST http://localhost:8000/api/auth/refresh \
+      -H "Content-Type: application/json" \
+      -d '{
+        "refreshToken": "eyJhbGciOiJIUzI1NiIs..."
+      }'
+    ```
+  </Tab>
+</Tabs>
+
+### User endpoints
+
+Get all users (example endpoint):
+
+```bash
+curl http://localhost:8000/api/users
+```
+
+<Warning>
+  In production, you should add authentication middleware to protect sensitive endpoints. The generated code includes examples you can extend.
+</Warning>
+
+## Explore the code
+
+Now that your app is running, explore the generated code:
+
+<CardGroup cols={2}>
+  <Card title="Routes" icon="route">
+    Check `src/routes/` to see how endpoints are defined. Each route file maps HTTP methods to controller functions.
+  </Card>
+  
+  <Card title="Controllers" icon="gear">
+    Open `src/controllers/` to see request handling logic. Controllers process requests and call services.
+  </Card>
+  
+  <Card title="Database schema" icon="database">
+    For Drizzle: `src/db/schema/`<br/>
+    For Prisma: `prisma/schema.prisma`<br/>
+    For Mongoose: `src/models/`
+  </Card>
+  
+  <Card title="Middleware" icon="shield">
+    Review `src/middlewares/` for CORS, error handling, and security (Helmet) configurations.
+  </Card>
+</CardGroup>
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
+<Steps>
+  <Step title="Add new endpoints">
+    Create new route files in `src/routes/`, controllers in `src/controllers/`, and wire them together in `src/router.ts`.
+  </Step>
+  
+  <Step title="Extend the schema">
+    Add new database models or modify existing ones in your schema files, then generate and run migrations.
+  </Step>
+  
+  <Step title="Add validation">
+    Use the patterns in `src/validations/` to add request validation for your new endpoints.
+  </Step>
+  
+  <Step title="Deploy">
+    When ready, build for production:
+    
+    ```bash
+    npm run build
+    npm start
+    ```
+    
+    Or use the included Docker setup for containerized deployment.
+  </Step>
+</Steps>
 
-<CardGroup cols={2}>
+<Tip>
+  The generated README.md in your project includes additional details about the specific stack you selected. Check it for more information!
+</Tip>
 
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
+## Troubleshooting
 
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
+<AccordionGroup>
+  <Accordion title="Database connection errors" icon="database">
+    If you see connection errors:
+    
+    1. Verify your database is running (check with `psql`, `mysql`, or `mongosh`)
+    2. Confirm the `DATABASE_URL` in `.env` matches your database credentials
+    3. Ensure the database exists (create it if needed)
+    4. Check firewall settings if using a remote database
+  </Accordion>
+  
+  <Accordion title="Port already in use" icon="plug">
+    If port 8000 is already taken:
+    
+    1. Change the `PORT` in your `.env` file
+    2. Or find and kill the process using port 8000:
+    
+    ```bash
+    # Find the process
+    lsof -ti:8000
+    
+    # Kill it
+    kill -9 $(lsof -ti:8000)
+    ```
+  </Accordion>
+  
+  <Accordion title="Migration errors" icon="arrow-rotate-right">
+    For Drizzle migration issues:
+    
+    1. Check that `drizzle.config.ts` has the correct database URL
+    2. Ensure your database user has sufficient permissions
+    3. Try dropping and recreating your database (development only!)
+    
+    For Prisma:
+    
+    1. Delete the `prisma/migrations/` folder
+    2. Run `npx prisma migrate dev --name init` to start fresh
+  </Accordion>
+  
+  <Accordion title="TypeScript errors" icon="code">
+    If you see type errors:
+    
+    1. Run `npm install` to ensure all dependencies are installed
+    2. For Prisma: Run `npx prisma generate` to update the Prisma Client
+    3. Restart your IDE's TypeScript server
+    4. Check that `tsconfig.json` hasn't been modified
+  </Accordion>
+</AccordionGroup>
 
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
+## What's next?
 
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
+You've successfully created and run your first Node Blueprint project! Here are some ideas for what to build:
 
-</CardGroup>
+- **Blog API**: Add posts, comments, and categories
+- **E-commerce backend**: Products, carts, and orders
+- **Task management**: Projects, tasks, and team collaboration
+- **Social network**: Users, posts, likes, and follows
 
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+Happy coding!
